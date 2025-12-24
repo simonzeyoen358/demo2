@@ -1,0 +1,45 @@
+﻿<template>
+  <ion-page>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>我的处方</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <div class="container">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>处方列表</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item>
+              <ion-label>暂无处方记录</ion-label>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ion-content>
+  </ion-page>
+</template>
+
+<script setup lang="ts">
+import { 
+  IonPage, 
+  IonHeader, 
+  IonToolbar, 
+  IonTitle, 
+  IonContent, 
+  IonCard, 
+  IonCardHeader, 
+  IonCardTitle, 
+  IonCardContent, 
+  IonItem, 
+  IonLabel 
+} from '@ionic/vue';
+</script>
+
+<style scoped>
+.container {
+  padding: 16px;
+}
+</style>

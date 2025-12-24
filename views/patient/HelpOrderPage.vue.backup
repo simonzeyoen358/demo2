@@ -1,0 +1,84 @@
+﻿<template>
+  <ion-page>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>用药求助</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content :fullscreen="true">
+      <ion-header collapse="condense">
+        <ion-toolbar>
+          <ion-title size="large">用药求助</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <div class="container">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>提交用药求助</ion-card-title>
+            <ion-card-subtitle>描述您的用药问题，药师会及时回复</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item>
+              <ion-label position="stacked">问题描述</ion-label>
+              <ion-textarea 
+                v-model="helpOrder.description" 
+                placeholder="请详细描述您的用药问题..."
+                rows="4"
+              ></ion-textarea>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">紧急程度</ion-label>
+              <ion-select v-model="helpOrder.priority" placeholder="选择紧急程度">
+                <ion-select-option value="low">一般</ion-select-option>
+                <ion-select-option value="medium">紧急</ion-select-option>
+                <ion-select-option value="high">非常紧急</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-button expand="block" @click="submitHelpOrder" :disabled="!helpOrder.description">
+              提交求助
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </ion-content>
+  </ion-page>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+import { 
+  IonPage, 
+  IonHeader, 
+  IonToolbar, 
+  IonTitle, 
+  IonContent,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardSubtitle,
+  IonCardContent,
+  IonItem,
+  IonLabel,
+  IonTextarea,
+  IonSelect,
+  IonSelectOption,
+  IonButton
+} from '@ionic/vue';
+
+const helpOrder = ref({
+  description: '',
+  priority: 'medium'
+});
+
+const submitHelpOrder = () => {
+  console.log('提交求助工单:', helpOrder.value);
+  // TODO: 调用API提交工单
+};
+</script>
+
+<style scoped>
+.container {
+  padding: 16px;
+}
+</style>
